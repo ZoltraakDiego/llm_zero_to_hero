@@ -1,0 +1,30 @@
+[project]
+name = "llm-zero2hero"
+version = "0.1.0"
+description = "From-scratch LLM training exercises: autograd, GPT, pretraining, post-training, and multimodal learning."
+readme = "README.md"
+authors = [
+    { email = "diego20050818@outlook.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.1",
+    "numpy>=2.5.1",
+    "pandas>=3.0.5",
+    "some-package>=0.1",
+    "tensorboard>=2.21.0",
+]
+
+[project.scripts]
+llm-zero2hero = "llm_zero2hero:main"
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+    "pytest>=9.1.1",
+    "ruff>=0.16.0",
+]
