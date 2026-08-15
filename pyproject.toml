@@ -13,6 +13,7 @@ dependencies = [
     "pandas>=3.0.5",
     "some-package>=0.1",
     "tensorboard>=2.21.0",
+    "tqdm>=4.70.0",
 ]
 
 [project.scripts]

@@ -32,9 +32,9 @@
 - [x] MLP 前向 shape 追踪：`3→4→4→1` 参数量核算（41 个参数）
 - [x] Gradient accumulation：图内累加（链式法则）vs 跨 batch 累加（防梯度残留）vs 有意的微批次累积
 
-#### 📝 Karpathy makemore — 字符级语言模型 · [📓 notebook](makemore/main.ipynb)
+#### 📝 Karpathy makemore — 字符级语言模型 · [📓 notebook](makemore/main.ipynb) · [📓 MLP](makemore/main_mlp.ipynb) · [📄 论文](<makemore/a neural probabilistic language model.pdf>)
 
-从 bigram 计数出发，逐步引入神经网络、embedding、MLP。
+从 bigram 计数出发，逐步引入神经网络、embedding、MLP（参考 Bengio《A Neural Probabilistic Language Model》）。
 
 - [x] 数据集：`names.txt`（32,033 个名字），`<S>`/`<E>` 包装
 - [x] Bigram 计数：`collections.Counter` 统计字符对出现次数
@@ -49,8 +49,11 @@
 - [x] One-hot 编码：`F.one_hot(xs, num_classes=27).float()`
 - [x] 单层线性模型：`y_hat = xs @ W + b`，理解 one-hot × 权重 = 查表
 - [x] Softmax + logit 概念：一层线性在交叉熵下收敛到 log-count
-- [ ] MLP 实现：`nn.Module` 子类（进行中）
-- [ ] Embedding 查表替代 one-hot
+- [x] MLP 实现：`nn.Module` 子类（`main.ipynb`，踩坑记录见 Bug 1–5）
+- [x] Embedding 查表替代 one-hot：`C = randn(27,2)`，`C[X]` 直接索引 ≡ `one_hot @ C`
+- [x] MLP 隐藏层前向：`emb` 展平（`cat`/`unbind`/`view(-1,6)`）→ `@ W1 + B`
+- [x] 张量基础：`torch.randn` 位置参数、`storage` 连续存储与 `view` 原地 reshape
+- [ ] MLP 输出层 + softmax + 交叉熵训练循环（进行中）
 - [ ] 训练/验证/测试集划分与过拟合诊断
 - [ ] BatchNorm、初始化、梯度统计（按薄弱点选学）
 - [ ] RNN / GRU / LSTM 手动实现（选学）
