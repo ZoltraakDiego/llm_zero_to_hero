@@ -21,3 +21,8 @@ makemore/makemore/
 # IDE
 .vscode/
 .idea/
+
+# C++ 编译产物
+*.exe
+*.o
+*.obj
