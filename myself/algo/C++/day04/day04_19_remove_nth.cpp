@@ -16,10 +16,16 @@ ListNode* removeNthFromEnd(ListNode* head, int n) {
     ListNode* slow = &dummy;
 
     // TODO 1：让 fast 和 slow 拉开 n 步的间距
+    for(int i=0;i<n;i++){fast=fast->next;}
 
     // TODO 2：两个一起走，直到……
+    while(fast->next!=nullptr){
+        slow = slow->next;
+        fast = fast->next;
+    }
 
     // TODO 3：删除 slow 的下一个节点
+    slow->next = slow->next->next;
 
     return dummy.next;
 }

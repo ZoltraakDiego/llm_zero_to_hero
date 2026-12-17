@@ -26,3 +26,7 @@ makemore/makemore/
 *.exe
 *.o
 *.obj
+**/output/
+
+# 本地 agent 配置
+.claude/
